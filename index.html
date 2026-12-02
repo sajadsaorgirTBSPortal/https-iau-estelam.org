@@ -39,7 +39,6 @@
 
   <div class="document-box">
     <div class="header-area">
-      <!-- لینک لوگوی شما به صورت دائمی جایگزین شد -->
       <img class="logo" src="https://github.com/sajadsaorgirTBSPortal/https-iau-estelam.org/raw/refs/heads/main/nody-%D8%B3%D9%88%D9%87%D8%A7%D9%86%DA%A9-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2-.png" alt="لوگوی دانشگاه آزاد">
       <div class="header-titles">
         <h1>دانشگاه آزاد اسلامی</h1>
@@ -67,7 +66,7 @@
         </div>
 
         <div class="main-text">
-          آقای <b id="name">در حال دریافت...</b> فرزند <b id="father">---</b> دانشجو دارای شماره ملی <b id="nid">---</b> متولد <b id="birth">---</b> در مقطع <b id="degree">---</b> رشته <b id="major">---</b> با گذراندن تعداد <b id="units">---</b> واحد درسی در نظام آموزشی تمام وقت و با میانگین کل <b id="gpa">---</b> در تاریخ <b id="gradDate">---</b> در واحد دانشگاهی دانشگاه آزاد اسلامی واحد تهران شمال فارغ التحصیل گردیده است.
+          <span id="gender">آقای</span> <b id="name">در حال دریافت...</b> فرزند <b id="father">---</b> دانشجو دارای شماره ملی <b id="nid">---</b> متولد <b id="birth">---</b> در مقطع <b id="degree">---</b> رشته <b id="major">---</b> با گذراندن تعداد <b id="units">---</b> واحد درسی در نظام آموزشی تمام وقت و با میانگین کل <b id="gpa">---</b> در تاریخ <b id="gradDate">---</b> در واحد دانشگاهی دانشگاه آزاد اسلامی واحد <b id="branch">---</b> فارغ التحصیل گردیده است.
           <br><br>
           دانشنامه/گواهینامه موقت نامبرده با شماره <b id="certNum">---</b> مورخ <b id="certDate">---</b> در اداره کل دانش‌آموختگان به تایید رسیده است.
         </div>
@@ -83,7 +82,6 @@
           <div class="signature-area">
             <div class="title">مدیر کل دانش‌آموختگان</div>
             <div class="name">دکتر محمدرضا اله قلی قصری</div>
-            <!-- لینک امضا (همان لینکی که قبلا آپلود کردید) -->
             <img class="signature-img" src="https://github.com/sajadsaorgirTBSPortal/https-iau-estelam.org/raw/refs/heads/main/Picsart_26-11-20_20-05-42-994.jpg" alt="امضا">
           </div>
         </div>
@@ -109,10 +107,16 @@
         .then(res => res.json())
         .then(data => {
           if (data.error) { alert("خطا: گواهی یافت نشد."); return; }
-          const fields = ['name', 'father', 'nid', 'birth', 'degree', 'major', 'units', 'gpa', 'gradDate', 'certNum', 'certDate', 'docNum', 'verifyCode'];
+          const fields = ['name', 'father', 'nid', 'birth', 'degree', 'major', 'units', 'gpa', 'gradDate', 'certNum', 'certDate', 'docNum', 'verifyCode', 'branch'];
           fields.forEach(f => {
             if(document.getElementById(f)) document.getElementById(f).innerText = data[f];
           });
+          
+          if (data.gender === 'female') {
+            document.getElementById('gender').innerText = 'خانم';
+          } else {
+            document.getElementById('gender').innerText = 'آقای';
+          }
         })
         .catch(() => alert("خطا در ارتباط با سرور!"));
     } else {
