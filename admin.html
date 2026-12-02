@@ -67,7 +67,7 @@
         <input type="text" id="e_gradDate" placeholder="تاریخ اتمام">
         <input type="text" id="e_certNum" placeholder="شماره دانشنامه">
         <input type="text" id="e_certDate" placeholder="تاریخ تایید">
-        <input type="text" id="e_branch" placeholder="واحد دانشگاهی (مثال: تهران شمال)" class="full">
+        <input type="text" id="e_branch" placeholder="واحد دانشگاهی" class="full">
       </div>
       <button class="btn-save" style="background: #f59e0b;" onclick="saveEdit()">ذخیره تغییرات</button>
       <button class="btn-save" style="background: #64748b; margin-top: 5px;" onclick="document.getElementById('editSection').style.display='none'">انصراف</button>
@@ -191,7 +191,9 @@
       document.getElementById('e_gradDate').value = data.gradDate;
       document.getElementById('e_certNum').value = data.certNum;
       document.getElementById('e_certDate').value = data.certDate;
-      document.getElementById('e_branch').value = data.branch || 'تهران شمال';
+      // اگر واحد خالی بود، تهران شمال به صورت پیش فرض در فرم قرار بگیرد
+      document.getElementById('e_branch').value = (data.branch && data.branch.trim() !== "") ? data.branch : 'تهران شمال';
+      
       document.getElementById('editSection').style.display = 'block';
       window.scrollTo(0, 0);
     }
