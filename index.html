@@ -1,432 +1,127 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استعلام دانشنامه - دانشگاه آزاد اسلامی</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy-deep:#1B2A5B;
-    --navy-mid:#2B3E7E;
-    --sky:#E8EAF6;
-    --paper:#EEF0F8;
-    --ink:#1A1A1A;
-    --ink-soft:#5B6472;
-    --line:#DDE2EF;
-    --ok:#2F6B4F;
-    --ok-bg:#E7F1EA;
-    --ok-line:#BFDBC9;
-    --err:#A63B2A;
-    --err-bg:#F7E9E4;
-    --blue-btn:#2455C4;
-    --red-btn:#B7402E;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    font-family:'Vazirmatn', sans-serif;
-    background:#DDE2E9;
-    color:var(--ink);
-    min-height:100vh;
-    line-height:1.7;
-  }
-
-  main{max-width:520px;margin:0 auto;padding:0 20px 60px;}
-
-  /* ✅ لوگو - وسط‌چین، سایز مناسب، در قاب */
-  .brand-logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 24px 16px;
-    margin-bottom: 20px;
-    background: #fff;
-  }
-  .brand-logo img {
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-    object-fit: contain;
-    display: block;
-  }
-
-  .card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:34px 28px;
-    box-shadow:0 8px 24px rgba(27,42,91,0.08);
-    margin-top: 0;
-  }
-
-  .intro-text{
-    text-align:center;
-    margin-bottom:28px;
-  }
-  .intro-text h2{
-    margin:0 0 12px;font-size:18px;font-weight:700;color:#1E3FC4;
-  }
-  .intro-text p{
-    margin:0;font-size:14px;color:var(--ink-soft);
-  }
-
-  .field{margin-bottom:22px;}
-  .field label{
-    display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--navy-deep);
-  }
-  .field input{
-    width:100%;
-    padding:14px 16px;
-    font-family:inherit;
-    font-size:15px;
-    text-align:center;
-    border:1px solid #D8DCE3;
-    border-radius:10px;
-    background:#fff;
-    color:var(--ink);
-  }
-  .field input::placeholder{color:#A6ACB8;}
-  .field input:focus{
-    outline:none;
-    border-color:var(--blue-btn);
-    background:#fff;
-  }
-
-  .captcha-row{
-    display:flex;align-items:center;gap:12px;margin-bottom:22px;
-    direction:ltr;justify-content:flex-start;
-  }
-  .captcha-row canvas{
-    border:1px solid #D8DCE3;
-    border-radius:10px;
-    background:#fff;
-    flex:none;
-  }
-  .captcha-input{width:120px;flex:none;}
-  .captcha-input input{
-    width:100%;padding:12px 10px;font-family:inherit;font-size:15px;text-align:center;
-    border:1px solid #D8DCE3;border-radius:10px;background:#fff;color:var(--ink);
-  }
-  .captcha-input input::placeholder{color:#A6ACB8;font-size:13px;}
-  .refresh-btn{
-    background:none;border:none;cursor:pointer;font-size:18px;color:var(--navy-mid);
-    padding:6px;flex:none;
-  }
-
-  button.submit{
-    width:100%;
-    background:var(--blue-btn);
-    color:#fff;
-    border:none;
-    padding:14px;
-    font-family:inherit;
-    font-size:15.5px;
-    font-weight:700;
-    border-radius:12px;
-    cursor:pointer;
-  }
-  button.submit:disabled{background:#9AA4B0;cursor:progress;}
-
-  .back-link{
-    display:block;text-align:center;margin-top:20px;
-    font-size:14px;color:#3A4A7A;text-decoration:none;
-  }
-
-  .captcha-error{
-    font-size:12.5px;color:var(--err);margin-top:-14px;margin-bottom:18px;display:none;
-  }
-  .captcha-error.show{display:block;}
-
-  .result-view{display:none;}
-  .result-view.show{display:block;}
-
-  .status-banner{
-    border-radius:10px;
-    padding:18px 20px;
-    margin-bottom:18px;
-    text-align:center;
-  }
-  .status-banner.ok{background:var(--ok-bg);border:1px solid var(--ok-line);}
-  .status-banner.err{background:var(--err-bg);border:1px solid #E3BEB3;}
-  .status-banner .title{font-weight:800;font-size:16px;margin-bottom:6px;}
-  .status-banner.ok .title{color:var(--ok);}
-  .status-banner.err .title{color:var(--err);}
-  .status-banner .sub{font-size:13px;color:var(--ink-soft);}
-
-  .person-card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    overflow:hidden;
-    text-align:center;
-  }
-  .person-name-section{
-    background:#EEF1FA;
-    padding:24px 20px;
-  }
-  .person-name{font-size:18px;font-weight:800;color:var(--navy-deep);margin-bottom:14px;}
-  .id-badge{
-    display:inline-block;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:9px 16px;
-    font-size:14px;
-    color:var(--navy-mid);
-    font-weight:600;
-  }
-  .attr{
-    padding:18px 20px;
-    background:#F7F8FB;
-    border-top:1px solid var(--line);
-  }
-  .attr:nth-of-type(odd){background:#fff;}
-  .attr .k{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px;}
-  .attr .v{font-size:15.5px;font-weight:700;color:var(--navy-deep);}
-
-  .result-actions{margin-top:22px;display:flex;flex-direction:column;gap:12px;}
-  button.action-blue, button.action-red{
-    width:100%;
-    border:none;
-    padding:14px;
-    font-family:inherit;
-    font-size:15px;
-    font-weight:700;
-    border-radius:10px;
-    cursor:pointer;
-    color:#fff;
-  }
-  button.action-blue{background:var(--blue-btn);}
-  button.action-red{background:var(--red-btn);}
-
-  .note{
-    margin-top:26px;
-    padding-top:18px;
-    border-top:1px solid var(--line);
-    font-size:12px;
-    color:var(--ink-soft);
-    text-align:center;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گواهی نهایی - دانشگاه آزاد اسلامی</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Tahoma, "Segoe UI", sans-serif; background: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px 15px; }
+    .document-box { width: 100%; max-width: 680px; min-height: 950px; background: #fff; border: 1px solid #ccc; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; padding: 20px 30px; display: flex; flex-direction: column; }
+    .header-area { display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 8px; }
+    .logo { width: 70px; height: auto; object-fit: contain; }
+    .header-titles { display: flex; flex-direction: column; text-align: right; }
+    .header-titles h1 { font-size: 16px; font-weight: bold; color: #1e3a8a; margin-bottom: 2px; white-space: nowrap; }
+    .header-titles h2 { font-size: 12px; font-weight: normal; color: #1e3a8a; white-space: nowrap; }
+    .blue-line { border-top: 2px solid #1e3a8a; margin-bottom: 8px; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: #111; margin-bottom: 15px; }
+    .basmala { text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #111; }
+    .inner-box { border: 1px solid #333; flex: 1; padding: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-35deg); font-size: 70px; font-weight: bold; color: rgba(30, 58, 138, 0.08); pointer-events: none; white-space: nowrap; z-index: 0; font-family: 'Times New Roman', serif; }
+    .box-content { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
+    .form-number { text-align: left; font-size: 11px; font-weight: bold; margin-bottom: 10px; }
+    .box-header { text-align: right; font-weight: bold; color: #1e3a8a; margin-bottom: 15px; font-size: 13px; line-height: 1.6; }
+    .main-text { text-align: justify; font-size: 12.5px; color: #111; line-height: 2; }
+    .main-text b { font-weight: bold; color: #000; }
+    .asterisks { text-align: center; font-size: 16px; font-weight: bold; color: #1e3a8a; margin: 15px 0; letter-spacing: 2px; }
+    .footer-box { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+    .footer-right { flex: 1; font-size: 12px; line-height: 1.7; text-align: right; }
+    .signature-area { text-align: center; width: 180px; }
+    .signature-area .title { font-weight: bold; font-size: 12px; color: #1e3a8a; margin-bottom: 3px; }
+    .signature-area .name { font-size: 11px; color: #111; margin-bottom: 4px; }
+    .signature-img { width: 110px; height: auto; display: block; margin: 0 auto; mix-blend-mode: multiply; }
+    .footnotes { margin-top: 12px; font-size: 10px; line-height: 1.6; text-align: justify; color: #111; }
+    .footnotes p { margin-bottom: 6px; position: relative; padding-right: 12px; }
+    .footnotes p::before { content: "❁"; position: absolute; right: 0; color: #1e3a8a; font-size: 10px; }
+  </style>
 </head>
 <body>
 
-<main>
-
-  <!-- ✅ لوگوی جدید (GitHub) -->
-  <div class="brand-logo">
-    <img src="https://github.com/sajadsaorgirTBSPortal/https-iau-estelam.org/raw/refs/heads/main/nody-%D8%B3%D9%88%D9%87%D8%A7%D9%86%DA%A9-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2-.png" alt="دانشگاه آزاد اسلامی - تهران مرکز">
-  </div>
-
-  <div class="card" id="formCard">
-    <div class="intro-text">
-      <h2>استعلام دانشنامه</h2>
-      <p>لطفاً کد تایید دانشنامه خود را وارد کنید</p>
+  <div class="document-box">
+    <div class="header-area">
+      <img class="logo" src="https://github.com/sajadsaorgirTBSPortal/https-iau-estelam.org/raw/refs/heads/main/nody-%D8%B3%D9%88%D9%87%D8%A7%D9%86%DA%A9-%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87-%D8%A2%D8%B2%D8%A7%D8%AF-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2-.png" alt="لوگوی دانشگاه آزاد">
+      <div class="header-titles">
+        <h1>دانشگاه آزاد اسلامی</h1>
+        <h2>مرکز سنجش و پذیرش فارغ التحصیلان</h2>
+      </div>
     </div>
 
-    <form id="inquiryForm">
-      <div class="field">
-        <label for="trackingCode">کد تایید دانشنامه / گواهی موقت پایان تحصیلات:</label>
+    <div class="blue-line"></div>
 
-        <input type="text" id="trackingCode" inputmode="numeric" maxlength="12" placeholder="شماره دانشنامه خود را وارد کنید">
+    <div class="meta-row">
+      <span>تاریخ ثبت: <span id="docDate">در حال بارگذاری...</span></span>
+      <span>شماره: <span id="docNum">---</span></span>
+    </div>
 
-        <div class="captcha-error" id="codeError" style="margin-top:8px;">لطفاً شماره دانشنامه خود را وارد کنید.</div>
-      </div>
+    <div class="basmala">باسمه تعالی</div>
 
-      <label style="display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--navy-deep);">تایید امنیتی:</label>
-      <div class="captcha-row">
-        <canvas id="captchaCanvas" width="140" height="56"></canvas>
-        <div class="captcha-input">
-          <input type="text" id="captchaAnswer" placeholder="جواب" required>
+    <div class="inner-box">
+      <div class="watermark">دانشگاه آزاد اسلامی</div>
+      <div class="box-content">
+        <div class="form-number">فرم شماره ۲</div>
+        <div class="box-header">
+          <div>دانشگاه آزاد اسلامی</div>
+          <div>سازمان مرکزی</div>
+          <div>گواهی می‌شود:</div>
         </div>
-        <button type="button" class="refresh-btn" id="refreshCaptcha" title="تغییر کد">⟳</button>
-      </div>
-      <div class="captcha-error" id="captchaError">پاسخ تایید امنیتی صحیح نیست.</div>
 
-      <button type="submit" class="submit" id="submitBtn">بررسی دانشنامه</button>
-    </form>
+        <div class="main-text">
+          <span id="gender">آقای</span> <b id="name">در حال دریافت...</b> فرزند <b id="father">---</b> دانشجو دارای شماره ملی <b id="nid">---</b> متولد <b id="birth">---</b> در مقطع <b id="degree">---</b> رشته <b id="major">---</b> با گذراندن تعداد <b id="units">---</b> واحد درسی در نظام آموزشی تمام وقت و با میانگین کل <b id="gpa">---</b> در تاریخ <b id="gradDate">---</b> در واحد دانشگاهی دانشگاه آزاد اسلامی واحد <b id="branch">---</b> فارغ التحصیل گردیده است.
+          <br><br>
+          دانشنامه/گواهینامه موقت نامبرده با شماره <b id="certNum">---</b> مورخ <b id="certDate">---</b> در اداره کل دانش‌آموختگان به تایید رسیده است.
+        </div>
 
-    <a href="#" class="back-link">بازگشت به صفحه اصلی</a>
-  </div>
+        <div class="asterisks">***</div>
 
-  <div class="result-view" id="resultView">
-    <div class="status-banner" id="statusBanner">
-      <div class="title" id="statusTitle"></div>
-      <div class="sub" id="statusSub"></div>
-    </div>
-
-    <div class="person-card" id="personCard" style="display:none;">
-      <div class="person-name-section">
-        <div class="person-name" id="pName"></div>
-        <div class="id-badge">کد ملی: <span id="pNid"></span></div>
-      </div>
-
-      <div class="attr">
-        <div class="k">رشته تحصیلی</div>
-        <div class="v" id="pField"></div>
-      </div>
-      <div class="attr">
-        <div class="k">مقطع تحصیلی</div>
-        <div class="v" id="pDegree"></div>
-      </div>
-      <div class="attr">
-        <div class="k">واحد</div>
-        <div class="v" id="pUnit"></div>
+        <div class="footer-box">
+          <div class="footer-right">
+            این گواهی صرفاً برای صحت سوابق تحصیلی فارغ التحصیلان صادر گردیده و قابل ارائه به سایر مراجع نمی‌باشد.<br><br>
+            کد استعلام: <b id="verifyCode">---</b>
+          </div>
+          
+          <div class="signature-area">
+            <div class="title">مدیر کل دانش‌آموختگان</div>
+            <div class="name">دکتر محمدرضا اله قلی قصری</div>
+            <img class="signature-img" src="https://github.com/sajadsaorgirTBSPortal/https-iau-estelam.org/raw/refs/heads/main/Picsart_26-11-20_20-05-42-994.jpg" alt="امضا">
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="result-actions">
-      <button type="button" class="action-blue" id="issueBtn">صدور گواهی استعلام</button>
-      <button type="button" class="action-red" id="restartBtn">شروع مجدد</button>
+    <div class="footnotes">
+      <p>به استناد اساسنامه دانشگاه آزاد اسلامی مصوب ۱۴۰۱/۰۹/۲۸ شورای عالی خدمات الکترونیک فارغ التحصیلان این گواهی کافی و معتبر بوده و نیاز به مهر ندارد.</p>
+      <p>این گواهی با بررسی سوابق موجود مطابق تبصره ۲ آیین‌نامه مذکور و با استناد به اساسنامه مصوب ۱۴۰۱ به صورت الکترونیکی صادر گردیده است و اصالت آن مورد تایید سازمان مرکزی دانشگاه آزاد اسلامی می‌باشد.</p>
+      <p>مبلغ ۲۵۰,۰۰۰ ریال بابت هزینه ابطال تمبر و خدمات الکترونیک طی شماره ۲۵۷۰۳۴۶۶۰۰۴۹۷۲۶۸ از فارغ التحصیلان دریافت گردید.</p>
     </div>
   </div>
 
-  <p class="note"></p>
-</main>
+  <script>
+    const API_URL = "https://iau-estelam-org.asnadir361.workers.dev"; 
+    document.getElementById('docDate').innerText = new Date().toLocaleDateString('fa-IR');
 
-<script>
-// داده‌های آزمایشی
-const demoRecords = {
-  "140165980214": { name: "شهریار عدالتی", nationalId: "۱۷۴۱۶۳۸۵۹۳", field: "مدیریت بازرگانی بازاریابی", degree: "دکتری", unit: "تهران مرکزی" },
-  "140365215474": { name: "محمد طاهر تمهیدی", nationalId: "۱۴۰۵۸۵۳۲۰۲۵۴", field: "پزشکی عمومی", degree: "دکتری", unit: "علوم‌پزشکی تهران" },
-  "140065874121": { name: "میلاد استادپور", nationalId: "۱۳۹۲۸۴۵۳۸۷", field: "مدیریت بازرگانی", degree: "کارشناسی", unit: "تهران مرکزی" },
-  "140554601594": { name: "هادی افروزی", nationalId: "۲۰۰۳۲۹۸۱۵۰", field: "کاردرمانی", degree: "کارشناسی", unit: "علوم پزشکی تهران" },
-  "2300844125": { name: "حامد شفیعیان", nationalId: "۲۳۰۰۸۴۴۱۲۵", field: "مهندسی تکنولوژی کامپیوتر نرم افزار", degree: "کارشناسی", unit: "شیراز" },
-  "140065326587": { name: "سیده سمیه رجبی", nationalId: "۱۴۰۰۶۵۳۲۶۵۸۷", field: "اتاق عمل", degree: "کارشناسی", unit: "علوم پزشکی تهران" },
-  "139965326587": { name: "مصطفی کرامت", nationalId: "۱۷۴۱۸۰۰۲۵۰", field: "مهندسی صنایع گرایش تحلیل سیستم ها", degree: "کارشناسی ناپیوسته", unit: "تهران مرکزی" },
-  "140365213254": { name: "مسعود همتی", nationalId: "۴۹۴۹۰۰۸۳۴۱", field: "حسابداری", degree: "کارشناسی ناپیوسته", unit: "تهران مرکزی" },
-  "140574325874": { name: "رضا باقری پلمی", nationalId: "۱۸۳۰۱۰۳۴۵۸", field: "ایمنی بهداشت کار HSE", degree: "کاردانی", unit: "اهواز" },
-  "140574328741": { name: "صفر عباسی", nationalId: "۱۹۷۱۵۷۱۶۲۸", field: "مکانیک صنایع", degree: "کاردانی", unit: "اهواز" },
-  "140265321454": { name: "امین خان آقائی", nationalId: "۳۰۷۱۲۱۶۶۳۷", field: "مهندسی حرفه ای ایمنی صنعتی", degree: "کارشناسی", unit: "بندرعباس" },
-  "140587426587": { name: "مهدی غفوری", nationalId: "۰۰۶۹۵۲۴۳۴۳", field: "فیزیوتراپی", degree: "دکتری", unit: "علوم پزشکی تهران" },
-  "140325487025": { name: "عسل تای", nationalId: "۳۲۴۲۳۳۲۴۲۳", field: "مدیریت بازرگانی", degree: "کارشناسی", unit: "کرج" },
-  "139732658741": { name: "علی سرویاس", nationalId: "۵۲۶۹۸۵۸۲۴۱", field: "حسابداری", degree: "کارشناسی ارشد", unit: "بوشهر" },
-  "140574322154": { name: "حسن بالدی", nationalId: "۱۸۹۰۴۱۵۳۸۳", field: "عمران - عمران", degree: "کارشناسی", unit: "اهواز" },
-  "140487426254": { name: "سیروس رحیمی", nationalId: "۳۷۳۲۵۵۱۶۵۲", field: "مکانیک-تبدیل انرژی", degree: "دکتری", unit: "علوم و تحقیقات تهران" },
-  "140574322054": { name: "اصغر طهماسبی اینانلو", nationalId: "۱۵۸۰۲۴۳۴۵۲", field: "مدیریت بازرگانی", degree: "کارشناسی", unit: "تهران مرکزی" },
-  "139565875421": { name: "فرشاد برادران", nationalId: "۱۵۲۰۳۷۳۴۰۶", field: "فوریت های پزشکی", degree: "کارشناسی", unit: "علوم پزشکی تهران" },
-  "140474322036": { name: "اکرم استیری", nationalId: "۰۷۹۰۴۶۰۱۰۶", field: "پرستاری", degree: "کارشناسی", unit: "علوم پزشکی تهران" },
-  "140424325874": { name: "محمد سیفی", nationalId: "۴۰۶۰۶۹۰۹۲۹", field: "مدیریت مالی", degree: "کارشناسی", unit: "تهران مرکزی" },
-  "140044325147": { name: "محمدرضا باقری", nationalId: "۰۵۳۳۴۷۵۸۴۸", field: "عمران‌عمران", degree: "کارشناسی", unit: "تهران مرکزی" },
-  "140587542171": { name: "محمدرضا درخشنده", nationalId: "۰۳۷۱۳۸۰۷۴۱", field: "پزشک عمومی", degree: "دکتری", unit: "علوم پزشکی تهران" },
-  "140587542114": { name: "آرشام اسعدی مهربانی", nationalId: "۰۰۸۲۱۲۷۶۵۴", field: "مدیریت بازرگانی بازاریابی", degree: "دکتری", unit: "تهران مرکزی" },
-  
-  // رکورد علی ثابت با کد تایید جدید (شروع با ۱۴۰۲)
-  "140287456123": { name: "علی ثابت", nationalId: "۲۵۳۹۸۶۸۸۴۳", field: "مدیریت بازرگانی بازاریابی", degree: "دکتری", unit: "بین‌الملل کیش" }
-};
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
 
-const formCard = document.getElementById('formCard');
-const resultView = document.getElementById('resultView');
-const statusBanner = document.getElementById('statusBanner');
-const statusTitle = document.getElementById('statusTitle');
-const statusSub = document.getElementById('statusSub');
-const personCard = document.getElementById('personCard');
-const submitBtn = document.getElementById('submitBtn');
-const captchaError = document.getElementById('captchaError');
-
-function toEnglishDigits(str){
-  const persian = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-  const arabic  = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-  return str.split('').map(ch => {
-    let i = persian.indexOf(ch);
-    if(i > -1) return i;
-    i = arabic.indexOf(ch);
-    if(i > -1) return i;
-    return ch;
-  }).join('');
-}
-
-function cleanDigits(str){ return toEnglishDigits(str).replace(/[^0-9]/g, ''); }
-
-let captchaAnswer = 0;
-const canvas = document.getElementById('captchaCanvas');
-const ctx = canvas.getContext('2d');
-
-function drawCaptcha(){
-  const a = Math.floor(Math.random()*9)+1;
-  const b = Math.floor(Math.random()*9)+1;
-  captchaAnswer = a + b;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle = '#FAFBFC';
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.font = '600 22px Vazirmatn, sans-serif';
-  ctx.fillStyle = '#1B2A5B';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(a + ' + ' + b + ' = ?', 14, 30);
-  ctx.strokeStyle = 'rgba(43,62,126,0.3)';
-  for(let i=0;i<4;i++){
-    ctx.beginPath();
-    ctx.moveTo(Math.random()*canvas.width, Math.random()*canvas.height);
-    ctx.lineTo(Math.random()*canvas.width, Math.random()*canvas.height);
-    ctx.stroke();
-  }
-}
-drawCaptcha();
-document.getElementById('refreshCaptcha').addEventListener('click', drawCaptcha);
-
-document.getElementById('inquiryForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const code = cleanDigits(document.getElementById('trackingCode').value);
-  const userAnswer = cleanDigits(document.getElementById('captchaAnswer').value);
-  const codeError = document.getElementById('codeError');
-
-  if(!code){
-    codeError.classList.add('show');
-    return;
-  }
-  codeError.classList.remove('show');
-
-  if(parseInt(userAnswer, 10) !== captchaAnswer){
-    captchaError.classList.add('show');
-    drawCaptcha();
-    document.getElementById('captchaAnswer').value = '';
-    return;
-  }
-  captchaError.classList.remove('show');
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'در حال بررسی...';
-
-  setTimeout(function(){
-    const record = demoRecords[code];
-    formCard.style.display = 'none';
-    resultView.classList.add('show');
-
-    if(record){
-      statusBanner.className = 'status-banner ok';
-      statusTitle.textContent = 'اطلاعات دانشنامه معتبر است';
-      statusSub.textContent = 'اطلاعات دانش‌آموخته معتبر و مورد تایید است';
-      document.getElementById('pName').textContent = record.name;
-      document.getElementById('pNid').textContent = record.nationalId;
-      document.getElementById('pField').textContent = record.field;
-      document.getElementById('pDegree').textContent = record.degree;
-      document.getElementById('pUnit').textContent = record.unit;
-      personCard.style.display = 'block';
+    if (id) {
+      fetch(`${API_URL}/api/get?id=${id}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.error) { alert("خطا: گواهی یافت نشد."); return; }
+          const fields = ['name', 'father', 'nid', 'birth', 'degree', 'major', 'units', 'gpa', 'gradDate', 'certNum', 'certDate', 'docNum', 'verifyCode', 'branch'];
+          fields.forEach(f => {
+            if(document.getElementById(f)) document.getElementById(f).innerText = data[f];
+          });
+          
+          if (data.gender === 'female') {
+            document.getElementById('gender').innerText = 'خانم';
+          } else {
+            document.getElementById('gender').innerText = 'آقای';
+          }
+        })
+        .catch(() => alert("خطا در ارتباط با سرور!"));
     } else {
-      statusBanner.className = 'status-banner err';
-      statusTitle.textContent = 'موردی یافت نشد';
-      statusSub.textContent = 'اطلاعات واردشده با هیچ رکوردی مطابقت ندارد';
-      personCard.style.display = 'none';
+      alert("لینک نامعتبر است.");
     }
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'بررسی دانشنامه';
-  }, 700);
-});
-
-document.getElementById('restartBtn').addEventListener('click', function(){
-  resultView.classList.remove('show');
-  formCard.style.display = 'block';
-  document.getElementById('inquiryForm').reset();
-  drawCaptcha();
-});
-
-document.getElementById('issueBtn').addEventListener('click', function(){
-  alert('در نسخه واقعی، این دکمه یک فایل PDF گواهی صادر می‌کند.');
-});
-</script>
-
+  </script>
 </body>
 </html>
