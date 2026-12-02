@@ -8,25 +8,22 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
     body { background: #f1f5f9; padding: 20px; display: flex; justify-content: center; color: #1f2937; }
     
-    /* استایل صفحه لاگین */
     #loginScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1e3a8a; display: flex; justify-content: center; align-items: center; z-index: 9999; }
     .login-box { background: #fff; padding: 30px; border-radius: 8px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
     .login-box h2 { color: #1e3a8a; margin-bottom: 20px; }
     .login-box input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; text-align: center; }
     .login-box button { width: 100%; padding: 10px; background: #1e3a8a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
     
-    /* استایل پنل اصلی */
     .container { width: 100%; max-width: 1000px; display: none; }
     .box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
     h2 { color: #1e3a8a; margin-bottom: 15px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
-    input:focus { border-color: #1e3a8a; outline: none; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+    input:focus, select:focus { border-color: #1e3a8a; outline: none; }
     .full { grid-column: 1 / -1; }
     button.btn-save { width: 100%; margin-top: 15px; padding: 12px; background: #1e3a8a; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
     button.btn-save:hover { background: #0f2f5e; }
     
-    /* استایل جدول */
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
     th, td { padding: 10px; text-align: center; border-bottom: 1px solid #e2e8f0; }
     th { background: #f8fafc; color: #475569; }
@@ -35,17 +32,13 @@
     .btn-edit { background: #f59e0b; color: white; }
     .btn-delete { background: #ef4444; color: white; }
     
-    /* پیام */
     #result { display: none; margin-top: 15px; padding: 10px; background: #dcfce7; border: 1px solid #16a34a; border-radius: 4px; text-align: center; font-size: 12px; }
-    
-    /* فرم ویرایش */
     #editSection { display: none; border: 2px dashed #f59e0b; background: #fffbeb; }
     #editSection h3 { color: #b45309; margin-bottom: 15px; font-size: 14px; }
   </style>
 </head>
 <body>
 
-  <!-- صفحه لاگین -->
   <div id="loginScreen">
     <div class="login-box">
       <h2>ورود به پنل مدیریت</h2>
@@ -54,35 +47,41 @@
     </div>
   </div>
 
-  <!-- پنل اصلی -->
   <div class="container" id="adminPanel">
     
-    <!-- بخش ویرایش (مخفی است تا زمانی که دکمه ویرایش زده شود) -->
     <div class="box" id="editSection">
       <h3>ویرایش رکورد (شناسه: <span id="editId"></span>)</h3>
       <div class="grid">
         <input type="text" id="e_name" placeholder="نام و نام خانوادگی">
+        <select id="e_gender">
+          <option value="male">آقا (مذکر)</option>
+          <option value="female">خانم (مؤنث)</option>
+        </select>
         <input type="text" id="e_father" placeholder="نام پدر">
         <input type="text" id="e_nid" placeholder="کد ملی">
         <input type="text" id="e_birth" placeholder="سال تولد">
         <input type="text" id="e_degree" placeholder="مقطع">
         <input type="text" id="e_major" placeholder="رشته">
-        <input type="text" id="e_units" placeholder="واحد">
+        <input type="text" id="e_units" placeholder="واحد درسی">
         <input type="text" id="e_gpa" placeholder="معدل">
         <input type="text" id="e_gradDate" placeholder="تاریخ اتمام">
         <input type="text" id="e_certNum" placeholder="شماره دانشنامه">
         <input type="text" id="e_certDate" placeholder="تاریخ تایید">
+        <input type="text" id="e_branch" placeholder="واحد دانشگاهی (مثال: تهران شمال)" class="full">
       </div>
       <button class="btn-save" style="background: #f59e0b;" onclick="saveEdit()">ذخیره تغییرات</button>
       <button class="btn-save" style="background: #64748b; margin-top: 5px;" onclick="document.getElementById('editSection').style.display='none'">انصراف</button>
     </div>
 
-    <!-- بخش ثبت رکورد جدید -->
     <div class="box">
       <h2>ثبت گواهی جدید</h2>
       <form id="form">
         <div class="grid">
           <input type="text" id="name" placeholder="نام و نام خانوادگی" required>
+          <select id="gender" required>
+            <option value="male">آقا (مذکر)</option>
+            <option value="female">خانم (مؤنث)</option>
+          </select>
           <input type="text" id="father" placeholder="نام پدر" required>
           <input type="text" id="nid" placeholder="کد ملی" required>
           <input type="text" id="birth" placeholder="سال تولد" required>
@@ -93,15 +92,13 @@
           <input type="text" id="gradDate" placeholder="تاریخ اتمام تحصیل" required>
           <input type="text" id="certNum" placeholder="شماره دانشنامه" required>
           <input type="text" id="certDate" placeholder="تاریخ تایید مرکزی" required>
+          <input type="text" id="branch" placeholder="واحد دانشگاهی (مثال: تهران شمال)" required>
         </div>
         <button type="submit" class="btn-save" id="btn">ساخت گواهی و دریافت لینک</button>
       </form>
-      <div id="result">
-        <span id="resultText"></span>
-      </div>
+      <div id="result"><span id="resultText"></span></div>
     </div>
 
-    <!-- بخش لیست رکوردها -->
     <div class="box">
       <h2>لیست رکوردهای ثبت شده</h2>
       <table>
@@ -110,49 +107,40 @@
             <th>شناسه</th>
             <th>نام دانشجو</th>
             <th>کد ملی</th>
-            <th>تاریخ ثبت</th>
+            <th>شماره نامه</th>
             <th>عملیات</th>
           </tr>
         </thead>
-        <tbody id="tableBody">
-          <!-- ردیف‌ها با جاوااسکریپت پر می‌شوند -->
-        </tbody>
+        <tbody id="tableBody"></tbody>
       </table>
     </div>
-
   </div>
 
   <script>
     const API_URL = "https://iau-estelam-org.asnadir361.workers.dev";
     const PASSWORD = "Asnad19";
 
-    // بررسی رمز عبور
     function checkPass() {
-      const pass = document.getElementById('password').value;
-      if (pass === PASSWORD) {
+      if (document.getElementById('password').value === PASSWORD) {
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminPanel').style.display = 'block';
-        loadRecords(); // لود کردن جدول
+        loadRecords();
       } else {
         alert("رمز عبور اشتباه است!");
       }
     }
 
-    // لود کردن رکوردها در جدول
     async function loadRecords() {
       const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = '<tr><td colspan="5">در حال دریافت اطلاعات...</td></tr>';
-      
+      tbody.innerHTML = '<tr><td colspan="5">در حال دریافت...</td></tr>';
       try {
         const res = await fetch(`${API_URL}/api/list`);
         const records = await res.json();
-        
         tbody.innerHTML = '';
         if (records.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5">هیچ رکوردی یافت نشد.</td></tr>';
           return;
         }
-
         records.forEach(r => {
           const tr = document.createElement('tr');
           tr.innerHTML = `
@@ -173,56 +161,47 @@
       }
     }
 
-    // کپی کردن لینک
     function copyLink(id) {
       const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
       const link = `${baseUrl}index.html?id=${id}`;
       navigator.clipboard.writeText(link).then(() => {
         alert("لینک کپی شد:\n" + link);
-      }).catch(() => {
-        alert("مرورگر از کپی کردن پشتیبانی نمی‌کند. لینک: \n" + link);
-      });
+      }).catch(() => alert("لینک: \n" + link));
     }
 
-    // حذف رکورد
     async function deleteRecord(id) {
-      if (!confirm("آیا از حذف این رکورد مطمئن هستید؟")) return;
-      try {
-        await fetch(`${API_URL}/api/delete?id=${id}`, { method: 'DELETE' });
-        loadRecords();
-      } catch (err) { alert("خطا در حذف!"); }
+      if (!confirm("آیا از حذف مطمئن هستید؟")) return;
+      await fetch(`${API_URL}/api/delete?id=${id}`, { method: 'DELETE' });
+      loadRecords();
     }
 
-    // باز کردن فرم ویرایش
     async function editRecord(id) {
-      try {
-        const res = await fetch(`${API_URL}/api/get?id=${id}`);
-        const data = await res.json();
-        
-        document.getElementById('editId').innerText = id;
-        document.getElementById('e_name').value = data.name;
-        document.getElementById('e_father').value = data.father;
-        document.getElementById('e_nid').value = data.nid;
-        document.getElementById('e_birth').value = data.birth;
-        document.getElementById('e_degree').value = data.degree;
-        document.getElementById('e_major').value = data.major;
-        document.getElementById('e_units').value = data.units;
-        document.getElementById('e_gpa').value = data.gpa;
-        document.getElementById('e_gradDate').value = data.gradDate;
-        document.getElementById('e_certNum').value = data.certNum;
-        document.getElementById('e_certDate').value = data.certDate;
-        
-        document.getElementById('editSection').style.display = 'block';
-        window.scrollTo(0, 0); // اسکرول به بالا
-      } catch (err) { alert("خطا در دریافت اطلاعات رکورد!"); }
+      const res = await fetch(`${API_URL}/api/get?id=${id}`);
+      const data = await res.json();
+      document.getElementById('editId').innerText = id;
+      document.getElementById('e_name').value = data.name;
+      document.getElementById('e_gender').value = data.gender || 'male';
+      document.getElementById('e_father').value = data.father;
+      document.getElementById('e_nid').value = data.nid;
+      document.getElementById('e_birth').value = data.birth;
+      document.getElementById('e_degree').value = data.degree;
+      document.getElementById('e_major').value = data.major;
+      document.getElementById('e_units').value = data.units;
+      document.getElementById('e_gpa').value = data.gpa;
+      document.getElementById('e_gradDate').value = data.gradDate;
+      document.getElementById('e_certNum').value = data.certNum;
+      document.getElementById('e_certDate').value = data.certDate;
+      document.getElementById('e_branch').value = data.branch || 'تهران شمال';
+      document.getElementById('editSection').style.display = 'block';
+      window.scrollTo(0, 0);
     }
 
-    // ذخیره تغییرات ویرایش
     async function saveEdit() {
       const id = document.getElementById('editId').innerText;
       const data = {
         id: id,
         name: document.getElementById('e_name').value,
+        gender: document.getElementById('e_gender').value,
         father: document.getElementById('e_father').value,
         nid: document.getElementById('e_nid').value,
         birth: document.getElementById('e_birth').value,
@@ -232,22 +211,19 @@
         gpa: document.getElementById('e_gpa').value,
         gradDate: document.getElementById('e_gradDate').value,
         certNum: document.getElementById('e_certNum').value,
-        certDate: document.getElementById('e_certDate').value
+        certDate: document.getElementById('e_certDate').value,
+        branch: document.getElementById('e_branch').value
       };
-
-      try {
-        await fetch(`${API_URL}/api/update`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        alert("با موفقیت ویرایش شد!");
-        document.getElementById('editSection').style.display = 'none';
-        loadRecords();
-      } catch (err) { alert("خطا در ویرایش!"); }
+      await fetch(`${API_URL}/api/update`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      alert("ویرایش شد!");
+      document.getElementById('editSection').style.display = 'none';
+      loadRecords();
     }
 
-    // ثبت رکورد جدید (مثل قبل)
     const rndNum = () => `۱۴۰۳/${Math.floor(1000 + Math.random() * 9000)}/م`;
     const rndCode = () => `۱۰۱۶**${Math.floor(1000 + Math.random() * 9000)}**${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -259,6 +235,7 @@
 
       const data = {
         name: document.getElementById('name').value,
+        gender: document.getElementById('gender').value,
         father: document.getElementById('father').value,
         nid: document.getElementById('nid').value,
         birth: document.getElementById('birth').value,
@@ -269,6 +246,7 @@
         gradDate: document.getElementById('gradDate').value,
         certNum: document.getElementById('certNum').value,
         certDate: document.getElementById('certDate').value,
+        branch: document.getElementById('branch').value,
         docNum: rndNum(),
         verifyCode: rndCode()
       };
@@ -280,15 +258,12 @@
           body: JSON.stringify(data)
         });
         const json = await res.json();
-
         if (json.success) {
           document.getElementById('result').style.display = 'block';
-          document.getElementById('resultText').innerText = "گواهی با موفقیت ذخیره شد! در جدول پایین قابل مشاهده است.";
+          document.getElementById('resultText').innerText = "گواهی با موفقیت ذخیره شد!";
           document.getElementById('form').reset();
-          loadRecords(); // اپدیت جدول
-        } else {
-          alert("خطای دیتابیس: " + json.error);
-        }
+          loadRecords();
+        } else { alert("خطا: " + json.error); }
       } catch (err) {
         alert("خطا در ارتباط با سرور!");
       } finally {
